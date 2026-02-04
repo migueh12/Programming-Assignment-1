@@ -1,0 +1,33 @@
+#include <stdio.h>
+#include <string>
+#include <iostream>
+#include <cmath>
+#include <iomanip>
+using namespace std;
+
+double LineDistance(double x1, double y1, double x2, double y2, double x3, double y3) {
+  double dist;
+  double A = (y2) - (y1);
+  double B = (x1) - (x2);
+  double C = ((x2)*(y1)) - ((x1) * (y2));
+  dist = abs( (A*x3) + (B*y3) + (C) )/ sqrt( pow(A,2) + pow(B,2)); //couldve done A*A but better to get in habit w/pow
+  return dist;
+}
+
+int main() {
+  double x1;
+  double y1;
+  double x2;
+  double y2;
+  double x3;
+  double y3;
+  double shortDist;
+  cout << "Enter three x,y coordinates:" << endl;
+  cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3; //could use getLine() but not specified that it must be entered all at once, plus would cost more code
+  shortDist = LineDistance(x1, y1, x2, y2, x3, y3);
+  cout << "The shortest distance for (" << x3 << "," << y3 
+  << ") to the line composed of of (" << x1 << "," << y1 << ") and (" 
+  << x2 << "," << y2 << ") is " << fixed << setprecision(2) << shortDist << "." << endl;
+
+  return 0;
+}
